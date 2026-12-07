@@ -32,12 +32,13 @@ def gradient_step(b_current, m_current, points,  learning_rate):
     b_gradient = 0
     m_gradient = 0
     
+    N = float(len(points))
+    
     #after getting the error, it should tell us where should we next draw our line to minimize the error
     for i in range(0, len(points)):
         x = points[i,0]
         y = points[i,1]
         
-        N = float(len(points))
         #direction with respect to b and m
         #computing partial derivatives of our error function
         b_gradient += (2/N) * -(y - ((m_current * x) + b_current))
